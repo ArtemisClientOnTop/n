@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Show My IP</title>
+  <style>
+    body {
+      font-family: monospace;
+      background: black;
+      color: #0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    #ip {
+      font-size: 2em;
+      margin-top: 20px;
+    }
+    #consent {
+      margin-top: 30px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+      background: #0f0;
+      border: none;
+      color: black;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>PAP-Tool IP Display</h1>
+  <div id="message">Click the button to see your IP address.</div>
+  <button id="showIPBtn">Show My IP</button>
+  <div id="ip"></div>
+  <script>
+    const btn = document.getElementById('showIPBtn');
+    const ipDiv = document.getElementById('ip');
+    const message = document.getElementById('message');
+
+    btn.addEventListener('click', () => {
+      message.textContent = "Fetching your IP...";
+      fetch('https://api.ipify.org?format=json')
+        .then(res => res.json())
+        .then(data => {
+          ipDiv.textContent = "Your IP is: " + data.ip;
+          message.textContent = "Thank you for your consent!";
+          btn.style.display = 'none';
+        })
+        .catch(() => {
+          message.textContent = "Failed to fetch IP.";
+        });
+    });
+  </script>
+</body>
+</html>
